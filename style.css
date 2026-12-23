@@ -1,0 +1,77 @@
+:root {
+    --bg: #000;
+    --green: #18af3e;
+    --green-dim: rgb(12, 68, 28);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 80px 20px 20px;
+    background: var(--bg);
+    color: var(--green);
+    font-family: "Cascadia Code", Consolas, Menlo, monospace;
+}
+
+#file {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    max-width: calc(100% - 160px);
+    color: var(--green);
+    font: inherit;
+}
+
+#file::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 16px;
+    background: var(--bg);
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#file::file-selector-button:hover {
+    background: var(--green);
+    color: var(--bg);
+}
+
+#fps {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--green-dim);
+    border-radius: 8px;
+    box-shadow: 0 0 24px rgba(57, 255, 106, 0.2);
+}
+
+#audio {
+    order: 1;
+    width: min(800px, 100%);
+    filter: invert(1) sepia(1) saturate(6) hue-rotate(70deg);
+}
+
+#file:focus-visible,
+#audio:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
